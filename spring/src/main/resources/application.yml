@@ -1,5 +1,5 @@
 server:
-  port: 9002
+  port: ${PORT:9002}
 
 spring:
   application:
@@ -23,6 +23,9 @@ spring:
           initial-interval: 500ms
 
 orbita:
+  segredo-interno: ${ORBITA_SEGREDO_INTERNO:}
+  http:
+    timeout-de-leitura: ${ORBITA_TIMEOUT_HTTP:5s}
   dados-iniciais: ${ORBITA_DADOS_INICIAIS:true}
   servicos:
     auth: ${AUTH_URL:http://localhost:9001}
